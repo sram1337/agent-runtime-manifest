@@ -1,0 +1,5 @@
+version: "0.1"
+capabilities:
+  - shell.execute
+  - filesystem.read
+  - filesystem.write

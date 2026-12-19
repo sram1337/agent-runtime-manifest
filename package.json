@@ -1,0 +1,21 @@
+{
+  "name": "agent-runtime-manifest",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Advisory comparison of agent requirements and host capabilities",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node cli.mjs"
+  },
+  "dependencies": {
+    "yaml": "2.9.0"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}

@@ -1,0 +1,193 @@
+[
+  {
+    "name": "exact",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "ok",
+    "missing": []
+  },
+  {
+    "name": "additional host capabilities",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.search, web.read]",
+    "status": "ok",
+    "missing": []
+  },
+  {
+    "name": "extension IDs",
+    "runtime": "version: \"0.1\"\nrequires: [org.example.card-lookup]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [org.example.card-lookup]",
+    "status": "ok",
+    "missing": []
+  },
+  {
+    "name": "empty lists",
+    "runtime": "version: \"0.1\"\nrequires: []",
+    "capabilities": "version: \"0.1\"\ncapabilities: []",
+    "status": "ok",
+    "missing": []
+  },
+  {
+    "name": "offline environment",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: []",
+    "status": "missing",
+    "missing": [
+      "web.read"
+    ]
+  },
+  {
+    "name": "partial overlap",
+    "runtime": "version: \"0.1\"\nrequires: [shell.execute, web.search, filesystem.read, web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [filesystem.read, shell.execute]",
+    "status": "missing",
+    "missing": [
+      "web.search",
+      "web.read"
+    ]
+  },
+  {
+    "name": "no prefix or implied match",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read.more, web.search, browser.open, shell.execute]",
+    "status": "missing",
+    "missing": [
+      "web.read"
+    ]
+  },
+  {
+    "name": "agent absent",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "undeclared",
+    "missing": []
+  },
+  {
+    "name": "no files",
+    "status": "undeclared",
+    "missing": []
+  },
+  {
+    "name": "host absent",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]",
+    "status": "unknown",
+    "missing": []
+  },
+  {
+    "name": "host absent and agent empty",
+    "runtime": "version: \"0.1\"\nrequires: []",
+    "status": "unknown",
+    "missing": []
+  },
+  {
+    "name": "empty document",
+    "runtime": "",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "malformed YAML",
+    "runtime": "version: \"0.1\"\nrequires: [web.read",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "unquoted version",
+    "runtime": "version: 0.1\nrequires: []",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "unsupported version",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]",
+    "capabilities": "version: \"0.2\"\ncapabilities: []",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "missing version",
+    "runtime": "requires: []",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "duplicate key",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]\nrequires: []",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "duplicate ID",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read, web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "unknown field",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]\ninstall: false",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "case mismatch",
+    "runtime": "version: \"0.1\"\nrequires: [Web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "missing namespace",
+    "runtime": "version: \"0.1\"\nrequires: [read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "wildcard",
+    "runtime": "version: \"0.1\"\nrequires: [web.*]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "wrong list type",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: web.read",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "nested list",
+    "runtime": "version: \"0.1\"\nrequires: [[web.read]]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "explicit tag",
+    "runtime": "version: !!str 0.1\nrequires: []",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "anchor",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: &caps [web.read]",
+    "status": "invalid",
+    "missing": []
+  },
+  {
+    "name": "multiple documents",
+    "runtime": "version: \"0.1\"\nrequires: [web.read]\n---\nversion: \"0.1\"\nrequires: [web.read]",
+    "capabilities": "version: \"0.1\"\ncapabilities: [web.read]",
+    "status": "invalid",
+    "missing": []
+  }
+]

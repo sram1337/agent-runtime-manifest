@@ -1,0 +1,7 @@
+version: "0.1"
+capabilities:
+  - web.search
+  - web.read
+  - shell.execute
+  - filesystem.read
+  - filesystem.write
